@@ -1,0 +1,23 @@
+{% extends 'web/base.html' %}
+{% block titulo %}Login | SmartTareas{% endblock %}
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-5">
+    <div class="card border-0 sombra-suave">
+      <div class="card-body p-4 p-md-5">
+        <h1 class="h3 fw-bold mb-2">Iniciar sesión</h1>
+        <p class="texto-suave mb-4">Por ahora es un acceso de demostración para conocer el panel.</p>
+        {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        <form method="post" action="{% url 'login' %}">
+          {% csrf_token %}
+          <label class="form-label" for="nombre">Nombre del estudiante</label>
+          <input id="nombre" name="nombre" class="form-control mb-4" type="text" maxlength="50" required placeholder="Escribe tu nombre">
+          <button class="btn btn-primary w-100" type="submit">Entrar al panel</button>
+        </form>
+        <p class="small text-muted mb-0 mt-3">Este formulario todavía no verifica contraseñas. La autenticación real se agregará en una etapa posterior.</p>
+        <div class="text-center mt-4"><a href="{% url 'inicio' %}">Volver al inicio</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

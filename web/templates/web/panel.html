@@ -1,0 +1,39 @@
+{% extends 'web/base.html' %}
+{% block titulo %}Panel | SmartTareas{% endblock %}
+{% block contenido %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <span class="etiqueta">Panel de control</span>
+    <h1 class="h2 fw-bold mt-2 mb-1">Mis tareas</h1>
+    <p class="texto-suave mb-0">Bienvenido, {{ nombre_estudiante }}. Este panel contiene datos de ejemplo.</p>
+  </div>
+  <a class="btn btn-outline-primary" href="{% url 'inicio' %}">Volver al inicio</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card border-0 sombra-suave h-100"><div class="card-body p-4"><p class="text-muted mb-1">Tareas pendientes</p><strong class="numero-panel">{{ tareas_pendientes }}</strong></div></div></div>
+  <div class="col-md-4"><div class="card border-0 sombra-suave h-100"><div class="card-body p-4"><p class="text-muted mb-1">Prioridad alta</p><strong class="numero-panel">{{ tareas_urgentes }}</strong></div></div></div>
+  <div class="col-md-4"><div class="card border-0 sombra-suave h-100"><div class="card-body p-4"><p class="text-muted mb-1">Tareas terminadas</p><strong class="numero-panel">{{ tareas_terminadas }}</strong></div></div></div>
+</div>
+<div class="card border-0 sombra-suave">
+  <div class="card-body p-4">
+    <h2 class="h5 fw-bold mb-3">Ejemplo de tareas</h2>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Tarea</th><th>Entrega</th><th>Dificultad</th><th>Horas</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          {% for tarea in tareas %}
+          <tr>
+            <td>{{ tarea.nombre }}</td>
+            <td>{{ tarea.dias }} días</td>
+            <td>{{ tarea.dificultad }}/10</td>
+            <td>{{ tarea.horas }} h</td>
+            <td><span class="badge {% if tarea.prioridad == 'Alta' %}text-bg-danger{% elif tarea.prioridad == 'Media' %}text-bg-warning{% else %}text-bg-success{% endif %}">{{ tarea.prioridad }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="small text-muted mt-3 mb-0">La clasificación mostrada es de ejemplo. El cálculo con lógica difusa se programará después.</p>
+  </div>
+</div>
+{% endblock %}

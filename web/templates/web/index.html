@@ -1,0 +1,32 @@
+{% extends 'web/base.html' %}
+{% block titulo %}Inicio | SmartTareas{% endblock %}
+{% block contenido %}
+<section class="row align-items-center g-5 py-lg-4">
+  <div class="col-lg-7">
+    <span class="etiqueta">Organización de tareas escolares</span>
+    <h1 class="display-5 fw-bold mt-3">Organiza mejor tus trabajos con SmartTareas</h1>
+    <p class="lead texto-suave mt-3">Una página para saber qué actividades conviene hacer primero. Más adelante se agregará un sistema de lógica difusa para calcular la prioridad de cada tarea.</p>
+    <div class="d-flex flex-wrap gap-3 mt-4">
+      <a class="btn btn-primary px-4" href="{% url 'login' %}">Comenzar</a>
+      <a class="btn btn-outline-primary px-4" href="{% url 'panel' %}">Ver panel</a>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="tarjeta-ejemplo p-4">
+      <p class="text-muted small mb-3">¿Qué tomará en cuenta?</p>
+      <div class="dato-ejemplo"><span>Tiempo para entregar</span><strong>2 días</strong></div>
+      <div class="dato-ejemplo"><span>Dificultad</span><strong>8 / 10</strong></div>
+      <div class="dato-ejemplo"><span>Horas necesarias</span><strong>7 horas</strong></div>
+      <div class="alert alert-primary small mb-0 mt-3">Estas serán las tres variables de entrada del sistema difuso.</div>
+    </div>
+  </div>
+</section>
+<section class="mt-5 pt-3">
+  <h2 class="h4 fw-bold mb-3">¿Para qué servirá?</h2>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="card h-100 border-0 sombra-suave"><div class="card-body p-4"><h3 class="h6 fw-bold">Registrar</h3><p class="mb-0 texto-suave">Anotar las tareas que faltan por hacer.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100 border-0 sombra-suave"><div class="card-body p-4"><h3 class="h6 fw-bold">Analizar</h3><p class="mb-0 texto-suave">Usar lógica difusa para calcular la prioridad.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100 border-0 sombra-suave"><div class="card-body p-4"><h3 class="h6 fw-bold">Organizar</h3><p class="mb-0 texto-suave">Mostrar primero las tareas más importantes.</p></div></div></div>
+  </div>
+</section>
+{% endblock %}

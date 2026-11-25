@@ -1,0 +1,15 @@
+body { background: #f6f8fc; color: #222b3a; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.marca { color: #1f5089 !important; letter-spacing: .1px; }
+.etiqueta { display: inline-block; font-size: .82rem; font-weight: 600; color: #275d99; background: #e5eef9; border-radius: 30px; padding: .35rem .8rem; }
+.texto-suave { color: #64748b; }
+.tarjeta-ejemplo { background: white; border: 1px solid #e4e9f1; border-radius: 16px; box-shadow: 0 8px 26px rgba(35,60,90,.06); }
+.dato-ejemplo { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #edf0f5; padding: 1rem 0; gap: 1rem; }
+.dato-ejemplo:last-of-type { border: 0; }
+.sombra-suave { box-shadow: 0 6px 22px rgba(40,60,85,.07); border-radius: 12px; }
+.numero-panel { font-size: 2.1rem; color: #1c578d; }
+.btn-primary { background-color: #265c98; border-color: #265c98; }
+.btn-primary:hover { background-color: #204c7b; border-color: #204c7b; }
+.btn-outline-primary { color: #265c98; border-color: #265c98; }
+.btn-outline-primary:hover { background-color: #265c98; border-color: #265c98; }
+@media (max-width: 576px) { .display-5 { font-size: 2.2rem; } }
