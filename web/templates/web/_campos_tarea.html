@@ -1,0 +1,12 @@
+{% for campo in formulario %}
+  <div class="col-md-{% if campo.name == 'nombre' %}12{% else %}4{% endif %}">
+    <label class="form-label fw-semibold" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+    {{ campo }}
+    {% if campo.errors %}
+      <div class="text-danger small mt-1">{{ campo.errors|striptags }}</div>
+    {% endif %}
+  </div>
+{% endfor %}
+{% if formulario.non_field_errors %}
+  <div class="col-12 text-danger">{{ formulario.non_field_errors }}</div>
+{% endif %}

@@ -1,127 +1,87 @@
-# SmartTareas - Primera aplicación web con Django
+# SmartTareas - Django con registro de tareas y lógica difusa
 
-Proyecto de la materia **Desarrollo de sistemas inteligentes**.
+Proyecto de Desarrollo de Sistemas Inteligentes. Es una aplicación web creada con Django y Bootstrap: cada usuario inicia sesión y registra sus propias tareas sin usar el administrador.
 
-Esta primera entrega contiene tres páginas hechas con Django y Bootstrap:
-- `/` página de inicio.
-- `/login/` formulario de acceso **de demostración**.
-- `/panel/` panel con información de tareas enviada desde Python.
+## Funciones principales
 
-La lógica difusa todavía no está implementada. Después se agregará con tres entradas: días restantes, dificultad y horas estimadas, para calcular la prioridad de las tareas.
+- Inicio, login, panel y administrador de Django.
+- Registrar tareas con nombre, días restantes (0–14), dificultad (1–10) y horas estimadas (1–10).
+- Prioridad automática de 0 a 100 calculada con un **sistema difuso Sugeno de orden cero**: tres conjuntos lingüísticos por variable y 27 reglas. Una salida de 0–39 es Baja, 40–69 Media, 70–100 Alta.
+- Mostrar tareas pendientes de mayor a menor prioridad; editar, terminar, reabrir y eliminar.
+- Los datos se guardan en SQLite y cada usuario solo ve sus propias tareas.
+- `/admin/` se usa para administrar usuarios; **no hace falta** para agregar tareas.
 
-## Requisitos
+## Ejecutar en Windows (VS Code / PowerShell)
 
-- Python 3 (recomendado 3.12 o 3.13)
-- Visual Studio Code
-- Acceso a Internet para instalar Django y cargar Bootstrap por CDN
+Abre la carpeta `mi_sitio`, donde está `manage.py`. Si ya tienes un entorno virtual en la carpeta anterior, actívalo con `..\venv\Scripts\Activate.ps1`. Si está dentro de `mi_sitio`, utiliza `.\venv\Scripts\Activate.ps1`.
 
-## Cómo ejecutarlo en Windows (terminal de VS Code)
-
-1. Abre en VS Code la carpeta `mi_sitio` (donde está `manage.py`).
-2. Abre la terminal: **Terminal > Nuevo terminal**.
-3. Crea el entorno virtual:
-
-   ```powershell
-   py -m venv venv
-   ```
-
-4. Actívalo en PowerShell:
-
-   ```powershell
-   .\venv\Scripts\Activate.ps1
-   ```
-
-   Si PowerShell bloquea la activación, ejecuta en esa terminal:
-
-   ```powershell
-   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-   .\venv\Scripts\Activate.ps1
-   ```
-
-   Si usas la terminal **CMD** en lugar de PowerShell, utiliza `venv\Scripts\activate.bat`.
-
-5. Instala las dependencias:
-
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
-
-6. Crea las tablas básicas de Django para las sesiones:
-
-   ```powershell
-   python manage.py migrate
-   ```
-
-7. Inicia el servidor:
-
-   ```powershell
-   python manage.py runserver
-   ```
-
-8. Abre http://127.0.0.1:8000/ en tu navegador.
-
-Para detener el servidor, presiona `Ctrl + C` en la terminal.
-
-## Direcciones para probar
-
-- Inicio: http://127.0.0.1:8000/
-- Login: http://127.0.0.1:8000/login/
-- Panel: http://127.0.0.1:8000/panel/
-
-Para revisar los datos que llegan desde Python, abre `web/views.py`, busca la función `panel`, cambia los valores de `tareas_pendientes` o `tareas_urgentes` y actualiza la página del navegador.
-
-## Archivos principales
-
-```text
-mi_sitio/
-├── config/
-│   ├── settings.py
-│   └── urls.py
-├── web/
-│   ├── templates/web/
-│   │   ├── base.html
-│   │   ├── index.html
-│   │   ├── login.html
-│   │   └── panel.html
-│   ├── static/web/css/estilos.css
-│   ├── views.py
-│   └── urls.py
-├── manage.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+```powershell
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
 ```
 
-## Entrega en GitHub
+Copia las direcciones directamente en el navegador:
 
-Este archivo comprimido incluye el historial local de **tres commits**. Para subirlo:
+```text
+http://127.0.0.1:8000/
+http://127.0.0.1:8000/login/
+http://127.0.0.1:8000/panel/
+http://127.0.0.1:8000/admin/
+```
 
-1. Crea en GitHub un repositorio vacío llamado `SmartTareas` (sin README ni .gitignore automático).
-2. Abre la terminal de VS Code en `mi_sitio` y configura la identidad de Git que usarás después:
+Si todavía no existe un administrador, créalo con `python manage.py createsuperuser`. Si ya tienes uno, no necesitas crearlo de nuevo. Para crear usuarios normales: `/admin/` -> Usuarios -> Agregar, sin darles permisos de personal.
 
-   ```bash
-   git config user.name "Tu nombre"
-   git config user.email "tu-correo-de-github"
-   ```
+## Actualización desde tu SmartTareas anterior
 
-   Los tres commits que vienen en el archivo tienen un correo local de ejemplo. Aun así, cuentan como commits en el historial del repositorio; para que GitHub los asocie a tu perfil, el correo de autor debe coincidir con uno verificado en tu cuenta.
+1. **Haz una copia de seguridad** de tu carpeta `mi_sitio`.
+2. Descomprime `SmartTareas_Actualizacion_Tareas.zip`.
+3. Copia su contenido desde `mi_sitio/` a **tu carpeta original** `mi_sitio/`, combinando archivos y reemplazando los que tengan el mismo nombre.
+4. Conserva tu archivo `db.sqlite3`, tu carpeta `.git` y tu entorno virtual. **No reemplaces ni borres estos archivos.**
+5. Desde la carpeta original `mi_sitio`, ejecuta:
 
-3. Conecta el repositorio remoto (reemplaza `TU_USUARIO`):
+```powershell
+python manage.py migrate
+python manage.py test
+python manage.py runserver
+```
 
-   ```bash
-   git branch -M main
-   git remote add origin https://github.com/TU_USUARIO/SmartTareas.git
-   git push -u origin main
-   ```
+Si ya habías creado tu cuenta de Django, **seguirás usando el mismo nombre y contraseña**, pues mantenemos tu base de datos original.
 
-4. Copia el enlace de tu repositorio y entrégalo al profesor.
+## Agregar tareas
 
-Puedes verificar los commits con `git log --oneline`.
+1. Entra a `/login/` con tu usuario.
+2. En `/panel/` llena el formulario **Agregar tarea** y haz clic en **Guardar tarea**.
+3. SmartTareas mostrará la tarea con su prioridad calculada.
+4. Desde la misma tabla puedes **Editar**, **Terminar** o **Eliminar**.
 
-## Notas importantes
+Los días restantes se escriben manualmente: no se actualizan de forma automática con el calendario en esta versión.
 
-- El acceso de demostración solo guarda el nombre en la sesión. **No** verifica usuarios ni contraseñas. No debe usarse como autenticación real.
-- Las cifras del panel y las prioridades de ejemplo se enviaron desde `web/views.py`; todavía no son resultados de lógica difusa.
-- `DEBUG=True` y la clave local de desarrollo no son aptos para publicar el sitio en producción.
-- La licencia prevista para el proyecto final es **GNU AGPLv3**. Antes de distribuirlo formalmente, se debe incluir el texto completo de la licencia: https://www.gnu.org/licenses/agpl-3.0.txt
-- Si el profesor entregó archivos HTML específicos, se pueden colocar en `web/templates/web/` conservando las etiquetas `{% url %}`, `{% csrf_token %}` y los nombres de las variables del contexto.
+## Código importante
+
+- `web/models.py`: modelo `Tarea` y almacenamiento en base de datos.
+- `web/forms.py`: formulario que valida los campos.
+- `web/difuso.py`: funciones de pertenencia y 27 reglas difusas.
+- `web/views.py`: panel y operaciones sobre tareas.
+- `web/urls.py`: rutas.
+- `web/templates/web/panel.html`: formulario y listado de tareas.
+- `web/migrations/0001_initial.py`: tabla nueva de tareas al ejecutar `migrate`.
+- `web/tests.py`: pruebas de login, tareas, permisos y cálculo difuso.
+
+## GitHub
+
+Tu `db.sqlite3` se queda en tu computadora, no se sube a GitHub. Después de probar los cambios, en tu repositorio existente:
+
+```powershell
+git add .
+git commit -m "Agregar registro de tareas y calculo de prioridad difusa"
+git push
+```
+
+Si `git push` falla porque no existe un repositorio remoto, primero tendrás que configurar `origin`.
+
+## Avisos
+
+- Proyecto local para fines escolares. Si lo publicas en internet, debes configurar correctamente `DEBUG`, `ALLOWED_HOSTS`, `SECRET_KEY`, HTTPS y un servicio para el servidor.
+- Bootstrap se carga por CDN; requiere internet para el diseño.
+- Para publicar una versión con licencia copyleft, incorpora un archivo de licencia compatible, como AGPL-3.0, según los requisitos de tu proyecto.

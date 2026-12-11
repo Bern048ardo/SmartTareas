@@ -5,35 +5,104 @@
   <div>
     <span class="etiqueta">Panel de control</span>
     <h1 class="h2 fw-bold mt-2 mb-1">Mis tareas</h1>
-    <p class="texto-suave mb-0">Bienvenido, {{ nombre_estudiante }}. Este panel contiene datos de ejemplo.</p>
+    <p class="texto-suave mb-0">Bienvenido, {{ request.user.username }}. Agrega tus actividades para organizarlas.</p>
   </div>
-  <a class="btn btn-outline-primary" href="{% url 'inicio' %}">Volver al inicio</a>
+  <div class="d-flex gap-2 align-items-center flex-wrap">
+    <a class="btn btn-outline-primary" href="{% url 'inicio' %}">Volver al inicio</a>
+    <form method="post" action="{% url 'salir' %}" class="m-0">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-dark">Cerrar sesión</button>
+    </form>
+  </div>
 </div>
+
 <div class="row g-3 mb-4">
   <div class="col-md-4"><div class="card border-0 sombra-suave h-100"><div class="card-body p-4"><p class="text-muted mb-1">Tareas pendientes</p><strong class="numero-panel">{{ tareas_pendientes }}</strong></div></div></div>
   <div class="col-md-4"><div class="card border-0 sombra-suave h-100"><div class="card-body p-4"><p class="text-muted mb-1">Prioridad alta</p><strong class="numero-panel">{{ tareas_urgentes }}</strong></div></div></div>
   <div class="col-md-4"><div class="card border-0 sombra-suave h-100"><div class="card-body p-4"><p class="text-muted mb-1">Tareas terminadas</p><strong class="numero-panel">{{ tareas_terminadas }}</strong></div></div></div>
 </div>
-<div class="card border-0 sombra-suave">
+
+<section id="agregar" class="card border-0 sombra-suave mb-4">
   <div class="card-body p-4">
-    <h2 class="h5 fw-bold mb-3">Ejemplo de tareas</h2>
+    <h2 class="h5 fw-bold mb-2">Agregar tarea</h2>
+    <p class="texto-suave small mb-3">Completa los datos y el sistema calculará la prioridad con lógica difusa.</p>
+    <form action="{% url 'agregar_tarea' %}" method="post">
+      {% csrf_token %}
+      <div class="row g-3">
+        {% include 'web/_campos_tarea.html' %}
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary px-4">Guardar tarea</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="card border-0 sombra-suave mb-4">
+  <div class="card-body p-4">
+    <h2 class="h5 fw-bold mb-3">Tareas pendientes</h2>
+    {% if tareas %}
     <div class="table-responsive">
       <table class="table align-middle mb-0">
-        <thead><tr><th>Tarea</th><th>Entrega</th><th>Dificultad</th><th>Horas</th><th>Prioridad</th></tr></thead>
+        <thead><tr><th>Tarea</th><th>Días</th><th>Dificultad</th><th>Horas</th><th>Prioridad</th><th>Acciones</th></tr></thead>
         <tbody>
           {% for tarea in tareas %}
           <tr>
-            <td>{{ tarea.nombre }}</td>
-            <td>{{ tarea.dias }} días</td>
+            <td class="fw-semibold">{{ tarea.nombre }}</td>
+            <td>{{ tarea.dias_restantes }}</td>
             <td>{{ tarea.dificultad }}/10</td>
-            <td>{{ tarea.horas }} h</td>
-            <td><span class="badge {% if tarea.prioridad == 'Alta' %}text-bg-danger{% elif tarea.prioridad == 'Media' %}text-bg-warning{% else %}text-bg-success{% endif %}">{{ tarea.prioridad }}</span></td>
+            <td>{{ tarea.horas_estimadas }} h</td>
+            <td><span class="badge {% if tarea.prioridad_texto == 'Alta' %}text-bg-danger{% elif tarea.prioridad_texto == 'Media' %}text-bg-warning{% else %}text-bg-success{% endif %}">{{ tarea.prioridad_texto }} · {{ tarea.prioridad }}/100</span></td>
+            <td>
+              <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'editar_tarea' tarea.id %}">Editar</a>
+                <form method="post" action="{% url 'cambiar_estado' tarea.id %}" class="m-0">{% csrf_token %}
+                  <button class="btn btn-sm btn-outline-success" type="submit">Terminar</button>
+                </form>
+                <form method="post" action="{% url 'eliminar_tarea' tarea.id %}" class="m-0" onsubmit="return confirm('¿Eliminar esta tarea?');">{% csrf_token %}
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                </form>
+              </div>
+            </td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    <p class="small text-muted mt-3 mb-0">La clasificación mostrada es de ejemplo. El cálculo con lógica difusa se programará después.</p>
+    {% else %}
+      <p class="texto-suave mb-0">Todavía no tienes tareas. Agrega la primera en el formulario de arriba.</p>
+    {% endif %}
   </div>
-</div>
+</section>
+
+{% if tareas_completadas %}
+<section class="card border-0 sombra-suave">
+  <div class="card-body p-4">
+    <h2 class="h5 fw-bold mb-3">Tareas terminadas</h2>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Tarea</th><th>Prioridad calculada</th><th>Acciones</th></tr></thead>
+        <tbody>
+          {% for tarea in tareas_completadas %}
+          <tr>
+            <td>{{ tarea.nombre }}</td>
+            <td>{{ tarea.prioridad_texto }}</td>
+            <td>
+              <div class="d-flex gap-2 flex-wrap">
+                <form method="post" action="{% url 'cambiar_estado' tarea.id %}" class="m-0">{% csrf_token %}
+                  <button class="btn btn-sm btn-outline-secondary" type="submit">Volver a pendientes</button>
+                </form>
+                <form method="post" action="{% url 'eliminar_tarea' tarea.id %}" class="m-0" onsubmit="return confirm('¿Eliminar esta tarea?');">{% csrf_token %}
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}
